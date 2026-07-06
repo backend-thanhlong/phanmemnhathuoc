@@ -1,0 +1,15 @@
+node_modules/
+.npm-cache/
+.next/
+dist/
+build/
+.env
+.env.*
+!.env.example
+coverage/
+tmp/
+*.log
+*.exe
+*.test
+vendor/
+.DS_Store

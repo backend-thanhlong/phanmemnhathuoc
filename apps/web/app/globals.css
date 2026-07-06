@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 174 72% 31%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 190 68% 94%;
+  --accent-foreground: 191 88% 26%;
+  --success: 151 63% 33%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 26 83% 14%;
+  --danger: 350 72% 50%;
+  --danger-foreground: 0 0% 100%;
+  --destructive: var(--danger);
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 174 72% 31%;
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  font-family: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: hsl(var(--primary) / 0.16);
+}
+
+@layer utilities {
+  @keyframes modal-enter {
+    from {
+      opacity: var(--enter-opacity, 1);
+      transform: translate3d(0, var(--enter-translate-y, 0), 0) scale(var(--enter-scale, 1));
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .animate-in {
+    animation: modal-enter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fade-in-0 {
+    --enter-opacity: 0;
+  }
+
+  .slide-in-from-top-4 {
+    --enter-translate-y: -1rem;
+  }
+
+  .zoom-in-95 {
+    --enter-scale: 0.95;
+  }
+}

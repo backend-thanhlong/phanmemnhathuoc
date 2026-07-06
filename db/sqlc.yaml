@@ -1,0 +1,20 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries: "queries"
+    schema:
+      - "migrations/000001_init.up.sql"
+      - "migrations/000002_auth_multi_tenant.up.sql"
+      - "migrations/000003_system_commerce.up.sql"
+      - "migrations/000004_tenant_user_management_roles.up.sql"
+      - "migrations/000005_localize_role_names.up.sql"
+      - "migrations/000006_products_commercial.up.sql"
+      - "migrations/000007_product_import_logs.up.sql"
+      - "migrations/000008_inventory_supplier_debt.up.sql"
+      - "migrations/000009_pos_sales.up.sql"
+    gen:
+      go:
+        package: "db"
+        out: "../apps/api/internal/db"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
